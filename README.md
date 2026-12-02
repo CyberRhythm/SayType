@@ -1,105 +1,86 @@
 <div align="center">
   <img src="docs/icon.png" width="120" alt="SayType Logo" />
   <h1>SayType</h1>
-  <p><strong>کیبورد صوتی اندروید — ۱۰۰٪ آفلاین، سریع، خصوصی و با علائم نگارشی هوشمند (؟ ! ، .)</strong></p>
+  <p><strong>A fast, 100% offline, private voice keyboard for Android — with smart punctuation (? ! , .)</strong></p>
 
   <p>
-    <a href="README.md"><img src="https://img.shields.io/badge/فارسی-پیش‌فرض-2481CC?style=for-the-badge" alt="فارسی" /></a>
-    <a href="README.en.md"><img src="https://img.shields.io/badge/English-README-1e293b?style=for-the-badge" alt="English" /></a>
+    <a href="README.md"><img src="https://img.shields.io/badge/English-Default-2481CC?style=for-the-badge" alt="English" /></a>
+    <a href="README.fa.md"><img src="https://img.shields.io/badge/فارسی-خواندن%20راهنمای%20فارسی-16a34a?style=for-the-badge" alt="راهنمای فارسی" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/github/v/release/CyberRhythm/SayType?label=آخرین%20نسخه&color=2481CC&style=flat-square" alt="Latest Release" /></a>
+    <sub>می‌توانید نسخه کامل راهنما را به زبان فارسی هم بخوانید: <a href="README.fa.md"><strong>مشاهده README فارسی 🇮🇷</strong></a></sub>
+  </p>
+
+  <p>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/github/v/release/CyberRhythm/SayType?label=Latest%20Release&color=2481CC&style=flat-square" alt="Latest Release" /></a>
     <a href="https://github.com/CyberRhythm/SayType/stargazers"><img src="https://img.shields.io/github/stars/CyberRhythm/SayType?label=Stars&color=f59e0b&style=flat-square" alt="GitHub Stars" /></a>
     <a href="https://github.com/CyberRhythm/SayType/releases"><img src="https://img.shields.io/github/downloads/CyberRhythm/SayType/total?label=Downloads&color=16a34a&style=flat-square" alt="Total Downloads" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-475569?style=flat-square" alt="GPL-3.0" /></a>
   </p>
+
+  <p>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest">
+      <img src="https://img.shields.io/badge/Download%20Latest%20APK-Releases-2e7d32?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
+    </a>
+  </p>
 </div>
 
 ---
 
-<div dir="rtl">
+### Why SayType?
 
-### چرا اصلاً SayType؟
+Most voice keyboards require constant internet access, stream your voice to remote cloud servers, and still dump an unpunctuated wall of text when dictating in languages like Persian. **SayType** runs completely on your phone.
 
-اگر از کیبوردهایی خسته شدی که برای یک تایپ صوتی ساده هم اینترنت می‌خوان، هم صدات رو می‌فرستن روی سرورهای خودشون، و آخرشم یک متن یک‌تکه و بی‌نقطه و بی‌علامت سوال تحویلت می‌دن، **SayType** دقیقاً برای خودت ساخته شده.
-
-فقط یک بار مدل زبانی رو (حدود ۲۹ مگابایت برای فارسی و انگلیسی با هم!) دانلود می‌کنی و بعدش تا همیشه **کاملاً آفلاین**، حتی تو حالت پرواز، راحت صحبت می‌کنی و زنده تو تلگرام، واتساپ، اینستاگرام، نوت و هر برنامه‌ای تایپ می‌شه.
+Download a compact ~29 MB model once (Persian + English together in a single pack) and dictate live into any app — completely offline, even in airplane mode.
 
 ---
 
 > [!IMPORTANT]
-> ## برگ برنده SayType: علائم نگارشی واقعی ( `؟` `،` `!` `.` ) — هم خودکار، هم روی کیبورد!
+> ## SayType's Killer Feature: Real Punctuation ( `?` `!` `,` `.` ) — Automatic & One-Tap!
 >
-> بزرگ‌ترین دردسر تایپ صوتی فارسی در کیبوردهای معروف (مثل Gboard و سامسونگ) اینه که وقتی صحبت می‌کنی، متن رو مثل یک دیوار کلمه **بدون علامت سوال، بدون تعجب، بدون ویرگول و بدون نقطه** می‌ریزن تو صفحه و مجبوری آخرش دستی ویرایش کنی!
+> One of the biggest frustrations with mainstream voice keyboards (especially in Persian and bilingual dictation) is getting raw text with **zero question marks, exclamation marks, commas, or periods**.
 >
-> در **SayType** این مشکل یک‌بار برای همیشه حل شده:
-> - **تشخیص هوشمند لحن و نگارش:** مدل‌های عصبی SayType لحن جمله‌ت رو می‌فهمن و **نقطه، ویرگول، علامت سوال (؟) و تعجب (!)** رو سر جاشون می‌ذارن.
-> - **دکمه‌های فوری `،` `؟` `.` `!` مستقیم زیر دستت:** حتی اگه بخوای دستی وسط صحبت یه علامت سوال، تعجب یا ویرگول بذاری، لازم نیست کیبوردت رو عوض کنی؛ هر چهار علامت با چیدمان هوشمند متناسب با زبان (فارسی `،` `؟` / انگلیسی `,` `?`) همیشه آماده لمس هستن!
+> **SayType solves this on two levels:**
+> - **Smart Auto-Punctuation:** Neural speech models recognize natural pauses and intonation to place periods, commas, question marks (`?`/`؟`), and exclamation marks (`!`) automatically.
+> - **Dedicated One-Tap Punctuation Bar:** All four essential punctuation keys (`,`/`،`, `?`/`؟`, `.`, `!`) sit right on the keyboard and automatically adapt to your active language (RTL/LTR) — no switching keyboards just to add a `?` or `!`.
 
 ---
 
-## مقایسه SayType با بقیه کیبوردهای صوتی
+## How SayType Compares
 
-</div>
-
-| ویژگی | **SayType** | کیبورد گوگل (Gboard) | کیبورد سامسونگ | کیبوردهای صوتی آنلاین |
+| Feature | **SayType** | Gboard | Samsung Keyboard | Cloud Voice Keyboards |
 | :--- | :---: | :---: | :---: | :---: |
-| **تایپ صوتی فارسی ۱۰۰٪ آفلاین (بدون اینترنت)** | ✅ کامل (مدل ۲۹ مگ) | ⚠️ محدود / نیازمند نت برای دقت بالا | ❌ اغلب نیازمند اینترنت | ❌ همیشه آنلاین |
-| **علائم نگارشی هوشمند (`؟` `!` `،` `.`) در فارسی** | ✅ **خودکار + دکمه مستقیم روی کیبورد** | ❌ در فارسی بسیار ضعیف / بدون علامت | ❌ در فارسی تقریباً بدون نگارش | ⚠️ محدود و وابسته به سرور |
-| **حریم خصوصی واقعی (ارسال نشدن صدا به سرور)** | ✅ **۱۰۰٪ روی گوشی + کد باز** | ❌ پردازش ابری / لاگ گوگل | ❌ پردازش ابری | ❌ ارسال صدا به سرور ثالث |
-| **فارسی و انگلیسی هم‌زمان + تشخیص خودکار زبان** | ✅ داخل یک مدل مشترک | ⚠️ نیاز به تغییر دستی زبان | ⚠️ نیاز به تغییر دستی زبان | ⚠️ محدود |
-| **دکمه پاک کردن تکی و پیوسته (حرف‌به‌حرف)** | ✅ ضربه = یک حرف / نگه داشتن = پیوسته | ✅ دارد | ✅ دارد | ⚠️ بعضی فقط کل جمله را پاک می‌کنند |
-| **حجم برنامه و مصرف باتری** | ✅ سبک (~۵ مگابایت) | ⚠️ سنگین (>۱۵۰ مگابایت) | ⚠️ سنگین | ⚠️ متوسط تا سنگین |
-| **متن‌باز، رایگان و بدون تبلیغ** | ✅ GPL-3.0 | ❌ بسته | ❌ بسته | ❌ اغلب پولی یا تبلیغاتی |
-
-<div dir="rtl">
+| **100% Offline Voice Typing (incl. Persian)** | ✅ Full (~29 MB pack) | ⚠️ Limited offline accuracy | ❌ Mostly online | ❌ Cloud-only |
+| **Smart Punctuation (`?` `!` `,` `.`) + Direct Keys** | ✅ **Auto + Dedicated Keys** | ❌ Weak in Persian | ❌ Missing in Persian | ⚠️ Server-dependent |
+| **True Privacy (Zero Audio Uploads)** | ✅ **On-device + Open Source** | ❌ Cloud processing | ❌ Cloud processing | ❌ Third-party servers |
+| **Bilingual Auto-Switch (e.g. FA + EN)** | ✅ Single unified model | ⚠️ Manual switching | ⚠️ Manual switching | ⚠️ Limited |
+| **Single-Char & Continuous Backspace** | ✅ Tap or hold | ✅ Yes | ✅ Yes | ⚠️ Often deletes whole phrase |
+| **App Footprint** | ✅ Tiny (~5 MB) | ⚠️ Heavy (>150 MB) | ⚠️ Heavy | ⚠️ Medium–Heavy |
+| **Open Source, Free & Ad-Free** | ✅ GPL-3.0 | ❌ Proprietary | ❌ Proprietary | ❌ Paid / Ads |
 
 ---
 
-### سایر امکانات کلیدی
+### Key Highlights
 
-- **موتور سریع و سبک Rust:** ساخته‌شده روی موتور متن‌باز [`tinyasr`](https://github.com/dkaraush/tinyasr) (معماری Zipformer2) و تشخیص سکوت `Silero VAD` — بدون لگ، بدون اکانت و بدون ردیابی.
-- **پشتیبانی از ۱۵+ زبان دنیا:** علاوه بر بسته ترکیبی **فارسی و انگلیسی (`en-fa`)**، مدل‌های عربی، ترکی، روسی، اوکراینی، اسپانیایی، ایتالیایی، پرتغالی، فرانسوی، آلمانی، چینی، هندی و اردو مستقیماً از داخل برنامه قابل دانلود و حذف هستند.
-- **طراحی بومی و چشم‌نواز:** هاله نور آبی زنده دور کادر متن و موج ارگانیک دکمه میکروفون که با شدت صدات نفس می‌کشه، تم روشن و تاریک و رابط کاربری ۸ زبانه با راست‌چین کامل فارسی.
-- **بررسی آپدیت از داخل اپ:** هر وقت نسخه جدیدی منتشر بشه می‌تونی از بخش پایین برنامه چک کنی و آخرین نسخه رو بگیری.
-
----
-
-## دانلود نسخه متناسب با گوشی شما
-
-</div>
-
-| پلتفرم / نسخه | لینک دانلود مستقیم | تعداد دانلود | تست امنیت (VirusTotal) |
-| :--- | :--- | :---: | :---: |
-| **Android — ARM64 (پیشنهادی)**<br><sub>مناسب ۹۵٪ گوشی‌های جدید اندروید</sub> | [![APK ARMv8](https://img.shields.io/badge/APK-ARM64%20(v8a)-2e7d32?style=flat&logo=android&logoColor=white)](https://github.com/CyberRhythm/SayType/releases/latest/download/SayType-arm64-v8a.apk) | ![Downloads](https://img.shields.io/github/downloads/CyberRhythm/SayType/latest/SayType-arm64-v8a.apk?label=&color=65a30d) | [![Check VirusTotal](https://img.shields.io/badge/VirusTotal-Check%20%2F%20تست-16a34a?style=flat&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/home/url) |
-| **Android — Universal**<br><sub>نسخه همه‌کاره برای همه پردازنده‌ها</sub> | [![APK Universal](https://img.shields.io/badge/APK-Universal-15803d?style=flat&logo=android&logoColor=white)](https://github.com/CyberRhythm/SayType/releases/latest/download/SayType-universal.apk) | ![Downloads](https://img.shields.io/github/downloads/CyberRhythm/SayType/latest/SayType-universal.apk?label=&color=65a30d) | [![Check VirusTotal](https://img.shields.io/badge/VirusTotal-Check%20%2F%20تست-16a34a?style=flat&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/home/url) |
-| **Android — ARMv7 (۳۲بیتی)**<br><sub>مناسب گوشی‌های قدیمی‌تر</sub> | [![APK ARMv7](https://img.shields.io/badge/APK-ARMv7-0f766e?style=flat&logo=android&logoColor=white)](https://github.com/CyberRhythm/SayType/releases/latest/download/SayType-armeabi-v7a.apk) | ![Downloads](https://img.shields.io/github/downloads/CyberRhythm/SayType/latest/SayType-armeabi-v7a.apk?label=&color=65a30d) | [![Check VirusTotal](https://img.shields.io/badge/VirusTotal-Check%20%2F%20تست-16a34a?style=flat&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/home/url) |
-| **Android — x86_64**<br><sub>مناسب شبیه‌سازها و تبلت‌های اینتل</sub> | [![APK x64](https://img.shields.io/badge/APK-x86__64-0369a1?style=flat&logo=android&logoColor=white)](https://github.com/CyberRhythm/SayType/releases/latest/download/SayType-x86_64.apk) | ![Downloads](https://img.shields.io/github/downloads/CyberRhythm/SayType/latest/SayType-x86_64.apk?label=&color=65a30d) | [![Check VirusTotal](https://img.shields.io/badge/VirusTotal-Check%20%2F%20تست-16a34a?style=flat&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/home/url) |
-
-<div dir="rtl">
-
-> [!NOTE]
-> **درباره هشدار سپر امنیتی گوگل (Google Play Protect):**
-> از آنجایی که SayType یک اپلیکیشن مستقل و متن‌باز خارج از گوگل‌پلی است و مجوز کیبورد و میکروفون دارد، ممکن است هنگام نصب اولیه پیام «توسعه‌دهنده ناشناس / اسکن شود» را ببینید.
-> - **چطور نصب کنیم؟** روی **جزئیات بیشتر (More details)** ← **نصب به هر حال (Install anyway)** یا گزینه **Scan app** بزنید.
-> - **چطور از امنیتش مطمئن بشیم؟** کل سورس برنامه همین‌جا باز است، فایل‌های نصبی مستقیماً روی سرورهای خود **GitHub Actions** ساخته می‌شوند، فایل `SHA256SUMS.txt` در هر ریلیز قرار دارد و می‌توانید هر نسخه را مستقیم داخل **VirusTotal** چک کنید. (مجوز اینترنت فقط برای دانلود اولیه مدل‌های صوتی از گیت‌هاب و چک کردن آپدیت استفاده می‌شود.)
+- **Fast On-Device Rust Engine:** Powered by open-source [`tinyasr`](https://github.com/dkaraush/tinyasr) (Zipformer2) and `Silero VAD` — low latency, zero accounts, zero tracking.
+- **15+ Languages Supported:** Beyond the unified **Persian + English (`en-fa`)** model, download Arabic, Turkish, Russian, Ukrainian, Spanish, Italian, Portuguese, French, German, Chinese, Hindi, and Urdu packs right inside the app.
+- **Clean, Native Design:** Subtle voice-reactive edge glow and organic microphone pulse animation, Light & Dark themes, and 8 UI languages with full RTL support.
+- **Built-In Update Checker:** Check for the latest GitHub release directly from the app settings.
 
 ---
 
-### راه‌اندازی در ۳۰ ثانیه
+### Quick Setup
 
-1. فایل APK را نصب کن و وارد **SayType** شو.
-2. از بخش **راه‌اندازی سریع**، دسترسی میکروفون را بده و کیبورد را فعال و انتخاب کن.
-3. مدل **Persian & English** را یک‌بار دانلود کن.
-4. تمام! حالا تو هر برنامه‌ای میکروفون را بزن و راحت با علامت سوال، تعجب و نگارش کامل صحبت کن.
+1. Grab the right APK for your device (`arm64-v8a` for most modern phones) from the **[Releases page](https://github.com/CyberRhythm/SayType/releases/latest)** — VirusTotal links and `SHA256SUMS.txt` are included with every release.
+2. Open **SayType** and follow the 3-step **Quick Setup** (microphone permission, enable keyboard, select keyboard).
+3. Download your preferred voice model once (e.g., **Persian & English**).
+4. Tap the mic in any app and start speaking offline.
 
 ---
 
-### حمایت از پروژه
+### Support & License
 
-اگر SayType برات کاربردی بود، یک **ستاره (Star ⭐)** بالای همین صفحه خیلی به دیده شدن پروژه و انگیزه برای آپدیت‌های بعدی کمک می‌کنه. اگر باگی دیدی یا پیشنهادی داشتی، تو بخش [Issues](https://github.com/CyberRhythm/SayType/issues) بنویس.
+If SayType saves you time, dropping a **Star ⭐** on this repository helps others discover it. Found a bug or have an idea? Open an [Issue](https://github.com/CyberRhythm/SayType/issues).
 
-**لایسنس:** منتشرشده تحت مجوز متن‌باز [GPL-3.0](LICENSE).
-
-</div>
+Licensed under **GNU GPL-3.0** — see [LICENSE](LICENSE).
