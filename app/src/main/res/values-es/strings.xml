@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Teclado de voz SayType</string>
+    <string name="tagline">Teclado de voz privado y sin conexión con tinyasr</string>
+    <string name="section_setup">Configuración rápida</string>
+    <string name="step_mic">1. Permiso de micrófono</string>
+    <string name="step_enable_ime">2. Activar SayType en ajustes</string>
+    <string name="step_select_ime">3. Seleccionar SayType</string>
+    <string name="status_done">Listo</string>
+    <string name="action_grant">Permitir</string>
+    <string name="action_open">Activar</string>
+    <string name="action_switch">Elegir</string>
+    <string name="section_test">Probar aquí</string>
+    <string name="hint_test_box">Toca aquí y habla para probar…</string>
+    <string name="section_models">Modelos de voz</string>
+    <string name="btn_download">Descargar</string>
+    <string name="btn_use">Usar</string>
+    <string name="btn_active">Activo</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="section_settings">Ajustes</string>
+    <string name="pref_app_lang">Idioma de la app</string>
+    <string name="pref_auto_start">Escuchar al abrir el teclado</string>
+    <string name="ime_tap_to_speak">Toca el micrófono para hablar</string>
+    <string name="ime_listening">Escuchando…</string>
+    <string name="ime_space">Espacio</string>
+    <string name="lang_auto">Auto</string>
+    <string name="action_cancel">Cancelar</string>
+</resources>

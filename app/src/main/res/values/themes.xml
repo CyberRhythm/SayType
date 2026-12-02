@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SayType" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vk_accent</item>
+        <item name="colorOnPrimary">@color/vk_on_accent</item>
+        <item name="colorSurface">@color/vk_surface</item>
+        <item name="colorOnSurface">@color/vk_text_primary</item>
+        <item name="android:colorBackground">@color/vk_bg</item>
+        <item name="android:statusBarColor">@color/vk_bg</item>
+        <item name="android:navigationBarColor">@color/vk_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

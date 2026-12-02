@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.saytype.ime.ui.MainActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype
+        android:icon="@drawable/ic_mic_key"
+        android:imeSubtypeLocale="fa_IR"
+        android:imeSubtypeMode="voice"
+        android:label="@string/subtype_voice" />
+</input-method>

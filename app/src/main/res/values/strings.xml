@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SayType</string>
+    <string name="ime_name">SayType Voice Keyboard</string>
+    <string name="subtype_voice">Offline Voice</string>
+    <string name="tagline">Private, offline voice keyboard powered by tinyasr</string>
+
+    <string name="section_setup">Quick Setup</string>
+    <string name="step_mic">1. Microphone permission</string>
+    <string name="step_enable_ime">2. Enable SayType in system settings</string>
+    <string name="step_select_ime">3. Select SayType as active keyboard</string>
+    <string name="status_done">Ready</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_open">Enable</string>
+    <string name="action_switch">Select</string>
+
+    <string name="section_test">Try Typing Here</string>
+    <string name="hint_test_box">Tap here and speak to test SayType…</string>
+
+    <string name="section_models">Voice Models</string>
+    <string name="models_subtitle">Downloaded once, runs 100% offline on device</string>
+    <string name="btn_download">Download</string>
+    <string name="btn_use">Use</string>
+    <string name="btn_active">Active</string>
+    <string name="btn_delete">Delete</string>
+    <string name="stage_downloading">Downloading %1$d%%</string>
+    <string name="stage_extracting">Preparing…</string>
+    <string name="storage_used">Storage used: %1$s</string>
+
+    <string name="section_settings">Preferences</string>
+    <string name="pref_app_lang">App Language</string>
+    <string name="pref_auto_start">Auto-listen when keyboard opens</string>
+    <string name="pref_haptics">Tactile key vibration</string>
+    <string name="pref_high_accuracy">High accuracy mode (Beam 4)</string>
+    <string name="pref_high_accuracy_desc">Slight extra refinement at sentence pauses</string>
+
+    <string name="ime_tap_to_speak">Tap microphone to speak</string>
+    <string name="ime_listening">Listening…</string>
+    <string name="ime_loading_model">Loading model…</string>
+    <string name="ime_no_model">No voice model installed</string>
+    <string name="ime_open_models">Download model</string>
+    <string name="ime_mic_needed">Microphone permission required</string>
+    <string name="ime_space">Space</string>
+    <string name="lang_auto">Auto</string>
+    <string name="toast_download_failed">Download failed: %1$s</string>
+    <string name="confirm_delete_title">Delete model?</string>
+    <string name="confirm_delete_msg">Remove %1$s from this device?</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="section_community">Open Source &amp; Updates</string>
+    <string name="community_desc">SayType is free and open-source on GitHub. Star the repo to support development or check for new releases.</string>
+    <string name="version_label">Installed version: v%1$s</string>
+    <string name="btn_star_github">Star on GitHub</string>
+    <string name="btn_check_update">Check Updates</string>
+    <string name="checking_update">Checking…</string>
+    <string name="update_up_to_date">You are on the latest version (v%1$s)</string>
+    <string name="update_available_title">New version %1$s available</string>
+    <string name="update_available_msg">A newer release of SayType is ready on GitHub. Would you like to open the download page?</string>
+    <string name="update_download_now">Download</string>
+    <string name="update_check_failed">Could not check for updates right now</string>
+</resources>

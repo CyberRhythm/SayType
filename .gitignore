@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+releases/
+local.properties
+app/src/main/jniLibs/
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

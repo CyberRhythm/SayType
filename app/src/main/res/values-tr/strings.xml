@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">SayType Sesli Klavye</string>
+    <string name="tagline">tinyasr destekli çevrimdışı ve gizli sesli klavye</string>
+    <string name="section_setup">Hızlı Kurulum</string>
+    <string name="step_mic">1. Mikrofon izni</string>
+    <string name="step_enable_ime">2. Ayarlardan SayType klavyesini etkinleştir</string>
+    <string name="step_select_ime">3. SayType klavyesini varsayılan seç</string>
+    <string name="status_done">Hazır</string>
+    <string name="action_grant">İzin Ver</string>
+    <string name="action_open">Etkinleştir</string>
+    <string name="action_switch">Seç</string>
+    <string name="section_test">Burada Deneyin</string>
+    <string name="hint_test_box">Dokunun ve konuşarak test edin…</string>
+    <string name="section_models">Ses Modelleri</string>
+    <string name="models_subtitle">Bir kez indirilir, cihazda %100 çevrimdışı çalışır</string>
+    <string name="btn_download">İndir</string>
+    <string name="btn_use">Kullan</string>
+    <string name="btn_active">Aktif</string>
+    <string name="btn_delete">Sil</string>
+    <string name="stage_downloading">İndiriliyor %1$d%%</string>
+    <string name="stage_extracting">Hazırlanıyor…</string>
+    <string name="section_settings">Ayarlar</string>
+    <string name="pref_app_lang">Uygulama Dili</string>
+    <string name="pref_auto_start">Klavye açıldığında otomatik dinle</string>
+    <string name="pref_haptics">Tuş titreşimi</string>
+    <string name="pref_high_accuracy">Yüksek doğruluk modu</string>
+    <string name="ime_tap_to_speak">Konuşmak için mikrofona dokunun</string>
+    <string name="ime_listening">Dinleniyor…</string>
+    <string name="ime_loading_model">Model yükleniyor…</string>
+    <string name="ime_no_model">Yüklü ses modeli yok</string>
+    <string name="ime_open_models">Model indir</string>
+    <string name="ime_space">Boşluk</string>
+    <string name="lang_auto">Otomatik</string>
+    <string name="action_cancel">İptal</string>
+</resources>

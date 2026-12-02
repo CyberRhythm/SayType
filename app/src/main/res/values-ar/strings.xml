@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">لوحة مفاتيح SayType الصوتية</string>
+    <string name="subtype_voice">صوت دون اتصال</string>
+    <string name="tagline">لوحة مفاتيح صوتية خاصة تعمل دون إنترنت بمحرك tinyasr</string>
+    <string name="section_setup">الإعداد السريع</string>
+    <string name="step_mic">1. إذن الميكروفون</string>
+    <string name="step_enable_ime">2. تفعيل SayType في إعدادات النظام</string>
+    <string name="step_select_ime">3. اختيار SayType كلوحة رئيسية</string>
+    <string name="status_done">جاهز</string>
+    <string name="action_grant">سماح</string>
+    <string name="action_open">تفعيل</string>
+    <string name="action_switch">اختيار</string>
+    <string name="section_test">جرّب الكتابة هنا</string>
+    <string name="hint_test_box">اضغط هنا وتحدث لتجربة SayType…</string>
+    <string name="section_models">النماذج الصوتية</string>
+    <string name="models_subtitle">تُحمّل مرة واحدة وتعمل بالكامل دون إنترنت</string>
+    <string name="btn_download">تنزيل</string>
+    <string name="btn_use">استخدام</string>
+    <string name="btn_active">نشط</string>
+    <string name="btn_delete">حذف</string>
+    <string name="stage_downloading">جارٍ التنزيل %1$d%%</string>
+    <string name="stage_extracting">جارٍ التجهيز…</string>
+    <string name="storage_used">المساحة المستخدمة: %1$s</string>
+    <string name="section_settings">الإعدادات</string>
+    <string name="pref_app_lang">لغة التطبيق</string>
+    <string name="pref_auto_start">الاستماع التلقائي عند فتح اللوحة</string>
+    <string name="pref_haptics">اهتزاز لمسي للأزرار</string>
+    <string name="pref_high_accuracy">وضع الدقة العالية</string>
+    <string name="pref_high_accuracy_desc">تحسين إضافي للكلمات عند التوقف</string>
+    <string name="ime_tap_to_speak">اضغط على الميكروفون للتحدث</string>
+    <string name="ime_listening">جارٍ الاستماع…</string>
+    <string name="ime_loading_model">جارٍ تحميل النموذج…</string>
+    <string name="ime_no_model">لا يوجد نموذج صوتي مثبّت</string>
+    <string name="ime_open_models">تنزيل نموذج</string>
+    <string name="ime_mic_needed">مطلوب إذن الميكروفون</string>
+    <string name="ime_space">مسافة</string>
+    <string name="lang_auto">تلقائي</string>
+    <string name="confirm_delete_title">حذف النموذج؟</string>
+    <string name="confirm_delete_msg">إزالة %1$s من هذا الجهاز؟</string>
+    <string name="action_cancel">إلغاء</string>
+</resources>

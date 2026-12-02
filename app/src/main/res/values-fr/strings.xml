@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Clavier vocal SayType</string>
+    <string name="tagline">Clavier vocal privé et hors ligne avec tinyasr</string>
+    <string name="section_setup">Configuration rapide</string>
+    <string name="step_mic">1. Autorisation du micro</string>
+    <string name="step_enable_ime">2. Activer SayType dans les paramètres</string>
+    <string name="step_select_ime">3. Sélectionner SayType</string>
+    <string name="status_done">Prêt</string>
+    <string name="action_grant">Autoriser</string>
+    <string name="action_open">Activer</string>
+    <string name="action_switch">Choisir</string>
+    <string name="section_test">Tester ici</string>
+    <string name="hint_test_box">Touchez ici et parlez…</string>
+    <string name="section_models">Modèles vocaux</string>
+    <string name="btn_download">Télécharger</string>
+    <string name="btn_use">Utiliser</string>
+    <string name="btn_active">Actif</string>
+    <string name="btn_delete">Supprimer</string>
+    <string name="section_settings">Préférences</string>
+    <string name="pref_app_lang">Langue</string>
+    <string name="ime_tap_to_speak">Touchez le micro pour parler</string>
+    <string name="ime_listening">Écoute…</string>
+    <string name="ime_space">Espace</string>
+    <string name="lang_auto">Auto</string>
+    <string name="action_cancel">Annuler</string>
+</resources>

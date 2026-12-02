@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">SayType Sprachtastatur</string>
+    <string name="tagline">Private Offline-Sprachtastatur mit tinyasr</string>
+    <string name="section_setup">Schnelleinrichtung</string>
+    <string name="step_mic">1. Mikrofonberechtigung</string>
+    <string name="step_enable_ime">2. SayType in den Einstellungen aktivieren</string>
+    <string name="step_select_ime">3. SayType auswählen</string>
+    <string name="status_done">Bereit</string>
+    <string name="action_grant">Erlauben</string>
+    <string name="action_open">Aktivieren</string>
+    <string name="action_switch">Wählen</string>
+    <string name="section_test">Hier testen</string>
+    <string name="hint_test_box">Tippen und sprechen…</string>
+    <string name="section_models">Sprachmodelle</string>
+    <string name="btn_download">Laden</string>
+    <string name="btn_use">Nutzen</string>
+    <string name="btn_active">Aktiv</string>
+    <string name="btn_delete">Löschen</string>
+    <string name="section_settings">Einstellungen</string>
+    <string name="pref_app_lang">App-Sprache</string>
+    <string name="ime_tap_to_speak">Tippen zum Sprechen</string>
+    <string name="ime_listening">Höre zu…</string>
+    <string name="ime_space">Leer</string>
+    <string name="lang_auto">Auto</string>
+    <string name="action_cancel">Abbrechen</string>
+</resources>

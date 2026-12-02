@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vk_bg">#0E1217</color>
+    <color name="vk_ime_bg">#11161C</color>
+    <color name="vk_surface">#181F27</color>
+    <color name="vk_surface_elevated">#232C37</color>
+    <color name="vk_border">#2B3642</color>
+    <color name="vk_text_primary">#F1F5F9</color>
+    <color name="vk_text_secondary">#94A3B8</color>
+    <color name="vk_accent">#3390EC</color>
+    <color name="vk_accent_pressed">#2778C9</color>
+    <color name="vk_accent_soft">#283390EC</color>
+    <color name="vk_accent_glow">#4FA8FF</color>
+    <color name="vk_danger">#EF5350</color>
+    <color name="vk_danger_soft">#26EF5350</color>
+    <color name="vk_success">#22C55E</color>
+    <color name="vk_success_soft">#2622C55E</color>
+    <color name="vk_on_accent">#FFFFFF</color>
+    <color name="vk_ripple">#28FFFFFF</color>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SayType</string>
+    <string name="ime_name">کیبورد صوتی SayType</string>
+    <string name="subtype_voice">تایپ صوتی آفلاین</string>
+    <string name="tagline">کیبورد صوتی کاملاً آفلاین و خصوصی با موتور tinyasr</string>
+
+    <string name="section_setup">راه‌اندازی سریع</string>
+    <string name="step_mic">۱. دسترسی میکروفون</string>
+    <string name="step_enable_ime">۲. فعال‌سازی SayType در تنظیمات کیبورد</string>
+    <string name="step_select_ime">۳. انتخاب SayType به عنوان کیبورد اصلی</string>
+    <string name="status_done">آماده</string>
+    <string name="action_grant">اجازه</string>
+    <string name="action_open">فعال‌سازی</string>
+    <string name="action_switch">انتخاب</string>
+
+    <string name="section_test">تست تایپ صوتی</string>
+    <string name="hint_test_box">اینجا لمس کنید و صحبت کنید تا کیبورد تست شود…</string>
+
+    <string name="section_models">مدیریت مدل‌های صوتی</string>
+    <string name="models_subtitle">یک بار دانلود می‌شود و ۱۰۰٪ آفلاین روی گوشی اجرا می‌شود</string>
+    <string name="btn_download">دانلود</string>
+    <string name="btn_use">انتخاب</string>
+    <string name="btn_active">فعال</string>
+    <string name="btn_delete">حذف</string>
+    <string name="stage_downloading">در حال دانلود %1$d%%</string>
+    <string name="stage_extracting">آماده‌سازی…</string>
+    <string name="storage_used">فضای مصرفی: %1$s</string>
+
+    <string name="section_settings">تنظیمات</string>
+    <string name="pref_app_lang">زبان برنامه</string>
+    <string name="pref_auto_start">شروع خودکار ضبط هنگام باز شدن کیبورد</string>
+    <string name="pref_haptics">لرزش لمسی دکمه‌ها</string>
+    <string name="pref_high_accuracy">حالت دقت بالا (بازبینی هوشمند جملات)</string>
+    <string name="pref_high_accuracy_desc">اصلاح دقیق‌تر کلمات هنگام مکث بین جملات</string>
+
+    <string name="ime_tap_to_speak">برای صحبت میکروفون را لمس کنید</string>
+    <string name="ime_listening">در حال شنیدن…</string>
+    <string name="ime_loading_model">در حال بارگذاری مدل…</string>
+    <string name="ime_no_model">هیچ مدل صوتی نصب نشده است</string>
+    <string name="ime_open_models">دانلود مدل</string>
+    <string name="ime_mic_needed">نیاز به دسترسی میکروفون دارد</string>
+    <string name="ime_space">فاصله</string>
+    <string name="lang_auto">خودکار</string>
+    <string name="toast_download_failed">خطا در دانلود: %1$s</string>
+    <string name="confirm_delete_title">حذف مدل؟</string>
+    <string name="confirm_delete_msg">مدل %1$s از حافظه گوشی پاک شود؟</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="section_community">گیت‌هاب و بروزرسانی</string>
+    <string name="community_desc">پروژه SayType کاملاً رایگان و متن‌باز است. اگر از آن راضی هستید با دادن ستاره در گیت‌هاب از توسعه آن حمایت کنید.</string>
+    <string name="version_label">نسخه فعلی: v%1$s</string>
+    <string name="btn_star_github">ستاره در گیت‌هاب</string>
+    <string name="btn_check_update">بررسی آپدیت</string>
+    <string name="checking_update">در حال بررسی…</string>
+    <string name="update_up_to_date">شما آخرین نسخه را دارید (v%1$s)</string>
+    <string name="update_available_title">نسخه جدید %1$s منتشر شد</string>
+    <string name="update_available_msg">نسخه جدیدتری از SayType در گیت‌هاب منتشر شده است. صفحه دانلود باز شود؟</string>
+    <string name="update_download_now">دانلود نسخه جدید</string>
+    <string name="update_check_failed">خطا در بررسی نسخه جدید؛ اتصال اینترنت را چک کنید</string>
+</resources>
