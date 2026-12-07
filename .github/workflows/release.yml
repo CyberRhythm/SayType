@@ -41,6 +41,7 @@ jobs:
       - name: Clone & Build tinyasr + JNI for all ABIs
         run: |
           set -euo pipefail
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS="-C target-feature=+neon"
           git clone --depth 1 https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
           NDK_BIN="${ANDROID_HOME}/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin"
 
