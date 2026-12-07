@@ -80,6 +80,27 @@ class ModelRepository(private val context: Context) {
         prefs.edit().putInt(KEY_BEAM, beam.coerceIn(1, 4)).apply()
     }
 
+    fun getDefaultTextMode(): Boolean =
+        prefs.getBoolean(KEY_DEFAULT_TEXT_MODE, false)
+
+    fun setDefaultTextMode(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_DEFAULT_TEXT_MODE, enabled).apply()
+    }
+
+    fun getAutoReturnToPrevIme(): Boolean =
+        prefs.getBoolean(KEY_AUTO_RETURN_IME, false)
+
+    fun setAutoReturnToPrevIme(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_RETURN_IME, enabled).apply()
+    }
+
+    fun getTextKeyboardLang(): String =
+        prefs.getString(KEY_TEXT_KB_LANG, "fa") ?: "fa"
+
+    fun setTextKeyboardLang(lang: String) {
+        prefs.edit().putString(KEY_TEXT_KB_LANG, if (lang == "en") "en" else "fa").apply()
+    }
+
     fun getInstalledSizeBytes(modelId: String): Long {
         val f = getModelFile(modelId)
         return if (f.exists()) f.length() else 0L
@@ -214,6 +235,9 @@ class ModelRepository(private val context: Context) {
 
     companion object {
         private const val PREFS_NAME = "saytype_prefs"
+        private const val KEY_DEFAULT_TEXT_MODE = "default_text_mode"
+        private const val KEY_AUTO_RETURN_IME = "auto_return_prev_ime"
+        private const val KEY_TEXT_KB_LANG = "text_kb_lang"
         private const val KEY_ACTIVE_MODEL = "active_model_id"
         private const val KEY_ACTIVE_LANG = "active_lang_code"
         private const val KEY_AUTO_START = "auto_start_recording"

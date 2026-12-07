@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -32,6 +33,7 @@ import com.saytype.ime.R
 import com.saytype.ime.models.ModelCatalog
 import com.saytype.ime.models.ModelRepository
 import com.saytype.ime.models.ModelSpec
+import com.saytype.ime.models.ReplacementRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,6 +45,7 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
 
     private lateinit var repo: ModelRepository
+    private lateinit var replacementRepo: ReplacementRepository
     private lateinit var adapter: ModelsAdapter
 
     private lateinit var btnStepMic: TextView
@@ -50,6 +53,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnStepSelect: TextView
     private lateinit var tvStorageUsed: TextView
     private lateinit var tvCurrentAppLang: TextView
+    private lateinit var tvDictCount: TextView
     private lateinit var tvAppVersion: TextView
     private lateinit var tvCheckUpdateLabel: TextView
 
@@ -89,12 +93,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         repo = ModelRepository(applicationContext)
+        replacementRepo = ReplacementRepository(applicationContext)
 
         btnStepMic = findViewById(R.id.btnStepMic)
         btnStepEnable = findViewById(R.id.btnStepEnable)
         btnStepSelect = findViewById(R.id.btnStepSelect)
         tvStorageUsed = findViewById(R.id.tvStorageUsed)
         tvCurrentAppLang = findViewById(R.id.tvCurrentAppLang)
+        tvDictCount = findViewById(R.id.tvDictCount)
         tvAppVersion = findViewById(R.id.tvAppVersion)
         tvCheckUpdateLabel = findViewById(R.id.tvCheckUpdateLabel)
 
@@ -120,6 +126,13 @@ class MainActivity : AppCompatActivity() {
             showAppLanguageDialog()
         }
 
+        findViewById<View>(R.id.rowCustomDict).setOnClickListener {
+            showCustomDictionaryDialog()
+        }
+
+        findViewById<View>(R.id.tvRepoLink)?.setOnClickListener {
+            openUrl(GITHUB_REPO_URL)
+        }
         findViewById<View>(R.id.btnStarGithub).setOnClickListener {
             openUrl(GITHUB_REPO_URL)
         }
@@ -143,6 +156,26 @@ class MainActivity : AppCompatActivity() {
         swHighAccuracy.isChecked = repo.getBeamWidth() >= 4
         swHighAccuracy.setOnCheckedChangeListener { _, isChecked ->
             repo.setBeamWidth(if (isChecked) 4 else 1)
+        }
+
+        val swDefaultTextMode = findViewById<MaterialSwitch>(R.id.swDefaultTextMode)
+        swDefaultTextMode.isChecked = repo.getDefaultTextMode()
+        swDefaultTextMode.setOnCheckedChangeListener { _, isChecked ->
+            repo.setDefaultTextMode(isChecked)
+        }
+
+        val swAutoReturnIme = findViewById<MaterialSwitch>(R.id.swAutoReturnIme)
+        swAutoReturnIme.isChecked = repo.getAutoReturnToPrevIme()
+        swAutoReturnIme.setOnCheckedChangeListener { _, isChecked ->
+            repo.setAutoReturnToPrevIme(isChecked)
+        }
+
+        findViewById<View>(R.id.rowVoiceEngine).setOnClickListener {
+            try {
+                startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
+            } catch (_: Exception) {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            }
         }
 
         val rvModels = findViewById<RecyclerView>(R.id.rvModels)
@@ -169,7 +202,76 @@ class MainActivity : AppCompatActivity() {
         refreshSetupStatus()
         refreshStorageLabel()
         refreshAppLanguageLabel()
+        refreshDictCountLabel()
         adapter.notifyDataSetChanged()
+    }
+
+    private fun refreshDictCountLabel() {
+        val count = replacementRepo.getRules().size
+        tvDictCount.text = getString(R.string.dict_count, count)
+    }
+
+    private fun showCustomDictionaryDialog() {
+        val rules = replacementRepo.getRules()
+        val builder = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.pref_custom_dict)
+            .setPositiveButton(R.string.dict_add) { _, _ ->
+                showAddReplacementDialog()
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+
+        if (rules.isEmpty()) {
+            builder.setMessage(R.string.dict_empty)
+        } else {
+            val labels = rules.map { "${it.from}  →  ${it.to}" }.toTypedArray()
+            builder.setItems(labels) { _, which ->
+                val chosen = rules[which]
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.btn_delete)
+                    .setMessage(getString(R.string.dict_delete_confirm, chosen.from, chosen.to))
+                    .setNegativeButton(R.string.action_cancel, null)
+                    .setPositiveButton(R.string.btn_delete) { _, _ ->
+                        replacementRepo.removeRule(chosen.from)
+                        refreshDictCountLabel()
+                        showCustomDictionaryDialog()
+                    }
+                    .show()
+            }
+        }
+        builder.show()
+    }
+
+    private fun showAddReplacementDialog() {
+        val density = resources.displayMetrics.density
+        val pad = (18 * density).toInt()
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, (12 * density).toInt(), pad, 0)
+        }
+        val etFrom = EditText(this).apply {
+            hint = getString(R.string.dict_from_hint)
+            isSingleLine = true
+        }
+        val etTo = EditText(this).apply {
+            hint = getString(R.string.dict_to_hint)
+            isSingleLine = true
+        }
+        container.addView(etFrom)
+        container.addView(etTo)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dict_add)
+            .setView(container)
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.dict_save) { _, _ ->
+                val f = etFrom.text.toString().trim()
+                val t = etTo.text.toString().trim()
+                if (f.isNotEmpty() && t.isNotEmpty()) {
+                    replacementRepo.addRule(f, t)
+                    refreshDictCountLabel()
+                }
+            }
+            .show()
     }
 
     private fun getAppVersionName(): String {
@@ -180,9 +282,9 @@ class MainActivity : AppCompatActivity() {
                 @Suppress("DEPRECATION")
                 packageManager.getPackageInfo(packageName, 0)
             }
-            info.versionName ?: "1.0.0"
+            info.versionName ?: "2.0.0"
         } catch (_: Exception) {
-            "1.0.0"
+            "2.0.0"
         }
     }
 
@@ -213,7 +315,7 @@ class MainActivity : AppCompatActivity() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                result.tagName.isEmpty() || !isNewerVersion(result.tagName, currentVersion) -> {
+                result.tagName.isEmpty() || !VersionUtils.isNewerVersion(result.tagName, currentVersion) -> {
                     Toast.makeText(
                         this@MainActivity,
                         getString(R.string.update_up_to_date, currentVersion),
@@ -267,23 +369,6 @@ class MainActivity : AppCompatActivity() {
         } catch (_: Exception) {
             null
         }
-    }
-
-    private fun isNewerVersion(remoteTag: String, localVersion: String): Boolean {
-        val remoteParts = remoteTag.trimStart('v', 'V').split(".").mapNotNull {
-            it.takeWhile { ch -> ch.isDigit() }.toIntOrNull()
-        }
-        val localParts = localVersion.trimStart('v', 'V').split(".").mapNotNull {
-            it.takeWhile { ch -> ch.isDigit() }.toIntOrNull()
-        }
-        val maxLen = maxOf(remoteParts.size, localParts.size)
-        for (i in 0 until maxLen) {
-            val r = remoteParts.getOrElse(i) { 0 }
-            val l = localParts.getOrElse(i) { 0 }
-            if (r > l) return true
-            if (r < l) return false
-        }
-        return false
     }
 
     private fun refreshSetupStatus() {

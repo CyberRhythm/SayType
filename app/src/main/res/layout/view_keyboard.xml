@@ -1,283 +1,309 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/imeRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/vk_ime_bg"
-    android:layoutDirection="ltr"
-    android:orientation="vertical"
-    android:paddingStart="10dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="10dp"
-    android:paddingBottom="10dp">
+    android:layoutDirection="ltr">
 
-    <!-- Top Status & Language Bar -->
+    <!-- Mode 1: Voice Dictation Panel -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="38dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:id="@+id/statusContainer"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="4dp">
-
-            <View
-                android:id="@+id/redDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
-                android:layout_marginEnd="7dp"
-                android:background="@drawable/bg_red_dot"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/tvStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/ime_tap_to_speak"
-                android:textColor="@color/vk_text_secondary"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/btnLangChip"
-            android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_lang_chip"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingEnd="12dp">
-
-            <ImageView
-                android:layout_width="15dp"
-                android:layout_height="15dp"
-                android:layout_marginEnd="5dp"
-                android:src="@drawable/ic_language"
-                android:tint="@color/vk_accent" />
-
-            <TextView
-                android:id="@+id/tvLangChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="فارسی"
-                android:textColor="@color/vk_accent"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btnSettings"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/bg_key_secondary"
-            android:contentDescription="@string/section_settings"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_settings"
-            android:tint="@color/vk_text_secondary" />
-    </LinearLayout>
-
-    <!-- Inline Quick Language & Model Switcher (hidden until lang chip tapped) -->
-    <HorizontalScrollView
-        android:id="@+id/langPickerBar"
+        android:id="@+id/voicePanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:scrollbars="none"
-        android:visibility="gone">
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp">
 
+        <!-- Top Status, Language, Return-to-Previous-IME & Settings Bar -->
         <LinearLayout
-            android:id="@+id/langPickerContainer"
-            android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal" />
-    </HorizontalScrollView>
-
-    <!-- Live Transcript Preview Box with Voice-Reactive Edge Glow -->
-    <FrameLayout
-        android:id="@+id/previewCard"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="6dp"
-        android:background="@drawable/bg_preview_box">
-
-        <TextView
-            android:id="@+id/tvLivePreview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:ellipsize="start"
+            android:layout_height="38dp"
             android:gravity="center_vertical"
-            android:maxLines="2"
-            android:paddingStart="14dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp"
-            android:text="@string/ime_tap_to_speak"
-            android:textColor="@color/vk_text_secondary"
-            android:textSize="14.5sp" />
+            android:orientation="horizontal">
 
-        <com.saytype.ime.ime.VoiceEdgeGlowView
-            android:id="@+id/edgeGlow"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-    </FrameLayout>
+            <LinearLayout
+                android:id="@+id/statusContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp">
 
-    <!-- Main Control Row: Switch Keyboard | Dynamic Mic Orb | Single-Char Backspace -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="108dp"
-        android:layout_marginTop="6dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+                <View
+                    android:id="@+id/redDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="7dp"
+                    android:background="@drawable/bg_red_dot"
+                    android:visibility="gone" />
 
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/ime_tap_to_speak"
+                    android:textColor="@color/vk_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnLangChip"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_lang_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="12dp">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginEnd="5dp"
+                    android:src="@drawable/ic_language"
+                    android:tint="@color/vk_accent" />
+
+                <TextView
+                    android:id="@+id/tvLangChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="فارسی"
+                    android:textColor="@color/vk_accent"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <ImageButton
-                android:id="@+id/btnSwitchKeyboard"
-                android:layout_width="60dp"
-                android:layout_height="52dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_key_pill"
-                android:contentDescription="Switch Keyboard"
-                android:padding="13dp"
+                android:id="@+id/btnReturnPrevIme"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_key_secondary"
+                android:contentDescription="@string/cd_prev_ime"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_keyboard_switch"
-                android:tint="@color/vk_text_primary" />
+                android:src="@drawable/ic_return_ime"
+                android:tint="@color/vk_text_secondary" />
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_key_secondary"
+                android:contentDescription="@string/cd_settings"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings"
+                android:tint="@color/vk_text_secondary" />
+        </LinearLayout>
+
+        <!-- Inline Quick Language & Model Switcher -->
+        <HorizontalScrollView
+            android:id="@+id/langPickerBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/langPickerContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- Live Transcript Preview Box with Voice-Reactive Edge Glow -->
+        <FrameLayout
+            android:id="@+id/previewCard"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_preview_box">
+
+            <TextView
+                android:id="@+id/tvLivePreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="start"
+                android:gravity="center_vertical"
+                android:maxLines="2"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
+                android:text="@string/ime_tap_to_speak"
+                android:textColor="@color/vk_text_secondary"
+                android:textSize="14.5sp" />
+
+            <com.saytype.ime.ime.VoiceEdgeGlowView
+                android:id="@+id/edgeGlow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
         </FrameLayout>
 
-        <com.saytype.ime.ime.MicPulseButtonView
-            android:id="@+id/btnMic"
-            android:layout_width="112dp"
+        <!-- Main Control Row: Text Keyboard | Dynamic Mic Orb | Single-Char Backspace -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="108dp"
-            android:contentDescription="@string/subtype_voice" />
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageButton
+                    android:id="@+id/btnSwitchKeyboard"
+                    android:layout_width="60dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_key_pill"
+                    android:contentDescription="@string/cd_text_keyboard"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_keyboard"
+                    android:tint="@color/vk_text_primary" />
+            </FrameLayout>
+
+            <com.saytype.ime.ime.MicPulseButtonView
+                android:id="@+id/btnMic"
+                android:layout_width="112dp"
+                android:layout_height="108dp"
+                android:contentDescription="@string/subtype_voice" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageButton
+                    android:id="@+id/btnBackspace"
+                    android:layout_width="60dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_key_pill"
+                    android:contentDescription="Backspace"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_backspace"
+                    android:tint="@color/vk_text_primary" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Bottom Native Utility Row: Punctuation, Space, Enter/Send -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPunct1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="،"
+                android:textColor="@color/vk_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPunct2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="؟"
+                android:textColor="@color/vk_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSpace"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="2.2"
+                android:background="@drawable/bg_key_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/ime_space"
+                android:textColor="@color/vk_text_secondary"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/btnPunct3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="."
+                android:textColor="@color/vk_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPunct4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="!"
+                android:textColor="@color/vk_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
             <ImageButton
-                android:id="@+id/btnBackspace"
-                android:layout_width="60dp"
-                android:layout_height="52dp"
-                android:layout_gravity="center"
+                android:id="@+id/btnEnter"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.5"
                 android:background="@drawable/bg_key_pill"
-                android:contentDescription="Backspace"
-                android:padding="13dp"
+                android:contentDescription="Enter"
+                android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_backspace"
-                android:tint="@color/vk_text_primary" />
-        </FrameLayout>
+                android:src="@drawable/ic_return"
+                android:tint="@color/vk_accent" />
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- Bottom Native Utility Row: Punctuation, Space, Enter/Send -->
-    <LinearLayout
+    <!-- Mode 2: Built-in Persian/English Full Text Keyboard -->
+    <com.saytype.ime.ime.SoftKeyboardView
+        android:id="@+id/textKeyboardView"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="2dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/btnPunct1"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_key_secondary"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="،"
-            android:textColor="@color/vk_text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnPunct2"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_key_secondary"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="؟"
-            android:textColor="@color/vk_text_primary"
-            android:textSize="17sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnSpace"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="2.2"
-            android:background="@drawable/bg_key_pill"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="@string/ime_space"
-            android:textColor="@color/vk_text_secondary"
-            android:textSize="13.5sp" />
-
-        <TextView
-            android:id="@+id/btnPunct3"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_key_secondary"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="."
-            android:textColor="@color/vk_text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnPunct4"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_key_secondary"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="!"
-            android:textColor="@color/vk_text_primary"
-            android:textSize="17sp"
-            android:textStyle="bold" />
-
-        <ImageButton
-            android:id="@+id/btnEnter"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.5"
-            android:background="@drawable/bg_key_pill"
-            android:contentDescription="Enter"
-            android:padding="10dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_return"
-            android:tint="@color/vk_accent" />
-    </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>

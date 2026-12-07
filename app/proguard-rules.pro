@@ -3,3 +3,5 @@
 -keep class com.saytype.ime.asr.TinyAsrNative { *; }
 -keep class com.saytype.ime.ime.VoiceEdgeGlowView { *; }
 -keep class com.saytype.ime.ime.MicPulseButtonView { *; }
+-keep class com.saytype.ime.ime.SoftKeyboardView { *; }
+-keep class com.saytype.ime.asr.SayTypeRecognitionService { *; }
