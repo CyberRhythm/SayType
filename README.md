@@ -5,7 +5,7 @@
 
   <p>
     <a href="README.md"><img src="https://img.shields.io/badge/English-Default-2481CC?style=for-the-badge" alt="English" /></a>
-    <a href="README.fa.md"><img src="https://img.shields.io/badge/فارسی-خواندن%20راهنمای%20فارسی-16a34a?style=for-the-badge" alt="راهنمای فارسی" /></a>
+    <a href="README.fa.md"><img src="https://img.shields.io/badge/Persian%20(Farsi)-README-16a34a?style=for-the-badge" alt="Persian README" /></a>
   </p>
 
   <p>
@@ -13,15 +13,15 @@
   </p>
 
   <p>
-    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/github/v/release/CyberRhythm/SayType?label=Latest%20Release&color=2481CC&style=flat-square" alt="Latest Release" /></a>
-    <a href="https://github.com/CyberRhythm/SayType/stargazers"><img src="https://img.shields.io/github/stars/CyberRhythm/SayType?label=Stars&color=f59e0b&style=flat-square" alt="GitHub Stars" /></a>
-    <a href="https://github.com/CyberRhythm/SayType/releases"><img src="https://img.shields.io/github/downloads/CyberRhythm/SayType/total?label=Downloads&color=16a34a&style=flat-square" alt="Total Downloads" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/github/v/release/CyberRhythm/SayType?style=flat-square&amp;label=Release&amp;color=2481CC" alt="Release" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/stargazers"><img src="https://img.shields.io/github/stars/CyberRhythm/SayType?style=flat-square&amp;label=Stars&amp;color=f59e0b" alt="GitHub Stars" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/releases"><img src="https://img.shields.io/github/downloads/CyberRhythm/SayType/total?style=flat-square&amp;label=Downloads&amp;color=16a34a" alt="Total Downloads" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-475569?style=flat-square" alt="GPL-3.0" /></a>
   </p>
 
   <p>
     <a href="https://github.com/CyberRhythm/SayType/releases/latest">
-      <img src="https://img.shields.io/badge/Download%20Latest%20APK-Releases-2e7d32?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
+      <img src="https://img.shields.io/badge/Download%20Latest%20APK-Releases-2e7d32?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Latest APK" />
     </a>
   </p>
 </div>
