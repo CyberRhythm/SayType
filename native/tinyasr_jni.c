@@ -149,7 +149,7 @@ Java_com_saytype_ime_asr_TinyAsrNative_nativeSessionNew(
     if (!m) return 0;
     const char *langs = jLangs ? (*env)->GetStringUTFChars(env, jLangs, NULL) : NULL;
     const char *startLang = jStartLang ? (*env)->GetStringUTFChars(env, jStartLang, NULL) : NULL;
-    tinyasr_session *s = tinyasr_session_new(m, langs, startLang, monotonic_clock, (uint32_t)(beam < 0 ? 0 : beam));
+    tinyasr_session *s = tinyasr_session_new(m, langs, startLang, monotonic_clock, (uint32_t)(beam < 0 ? 0 : beam), 0);
     if (langs) (*env)->ReleaseStringUTFChars(env, jLangs, langs);
     if (startLang) (*env)->ReleaseStringUTFChars(env, jStartLang, startLang);
     return (jlong)(uintptr_t)s;
