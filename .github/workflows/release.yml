@@ -63,7 +63,7 @@ jobs:
           export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS="-C target-feature=+neon"
           git clone --depth 1 --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
           git -C /tmp/tinyasr sparse-checkout init --no-cone
-          git -C /tmp/tinyasr sparse-checkout set "/Cargo.toml" "/README.md" "/LICENSE" "/src/" "/include/"
+          git -C /tmp/tinyasr sparse-checkout set "Cargo.toml" "README.md" "LICENSE" "src/" "include/"
           git -C /tmp/tinyasr checkout
 
           NDK_BIN="${ANDROID_HOME}/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin"
@@ -184,12 +184,16 @@ jobs:
 
       - name: Sparse Clone tinyasr source into desktop/vendor
         shell: bash
+        env:
+          MSYS_NO_PATHCONV: "1"
         run: |
           mkdir -p desktop/vendor
           git clone --depth 1 --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git desktop/vendor/tinyasr
           git -C desktop/vendor/tinyasr sparse-checkout init --no-cone
-          git -C desktop/vendor/tinyasr sparse-checkout set "/Cargo.toml" "/README.md" "/LICENSE" "/src/" "/include/"
+          git -C desktop/vendor/tinyasr sparse-checkout set "Cargo.toml" "README.md" "LICENSE" "src/" "include/"
           git -C desktop/vendor/tinyasr checkout
+          test -f desktop/vendor/tinyasr/Cargo.toml
+          test -f desktop/vendor/tinyasr/Cargo.toml
 
       - name: Install Desktop JS deps & Build Tauri v2
         working-directory: desktop
