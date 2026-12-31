@@ -8,7 +8,10 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.drawable.DrawableCompat
 import com.saytype.ime.R
+import com.saytype.ime.ui.ThemePalette
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
@@ -26,16 +29,19 @@ class MicPulseButtonView @JvmOverloads constructor(
     private var targetLevel = 0f
     private var smoothLevel = 0f
     private var expandFactor = 0f
+    private var cancelProgress = 0f
     private var phase = 0f
     private var lastFrameNs = 0L
 
     private val density = resources.displayMetrics.density
-    private val accentColor = ContextCompat.getColor(context, R.color.vk_accent)
-    private val accentPressedColor = ContextCompat.getColor(context, R.color.vk_accent_pressed)
-    private val glowColor = ContextCompat.getColor(context, R.color.vk_accent_glow)
+    private var accentColor = ContextCompat.getColor(context, R.color.vk_accent)
+    private var accentPressedColor = ContextCompat.getColor(context, R.color.vk_accent_pressed)
+    private var glowColor = ContextCompat.getColor(context, R.color.vk_accent_glow)
+    private var onAccentColor = ContextCompat.getColor(context, R.color.vk_on_accent)
+    private var dangerColor = ContextCompat.getColor(context, R.color.vk_danger)
 
-    private val micDrawable = ContextCompat.getDrawable(context, R.drawable.ic_mic_key)
-    private val stopDrawable = ContextCompat.getDrawable(context, R.drawable.ic_stop_key)
+    private val micDrawable = ContextCompat.getDrawable(context, R.drawable.ic_mic_key)?.mutate()
+    private val stopDrawable = ContextCompat.getDrawable(context, R.drawable.ic_stop_key)?.mutate()
 
     private val blobPaintOuter = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = glowColor
@@ -50,7 +56,7 @@ class MicPulseButtonView @JvmOverloads constructor(
         style = Paint.Style.FILL
     }
     private val spinnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.vk_on_accent)
+        color = onAccentColor
         style = Paint.Style.STROKE
         strokeWidth = 2.6f * density
         strokeCap = Paint.Cap.ROUND
@@ -63,10 +69,26 @@ class MicPulseButtonView @JvmOverloads constructor(
         isFocusable = true
     }
 
+    fun applyTheme(palette: ThemePalette) {
+        accentColor = palette.accent
+        accentPressedColor = palette.accentPressed
+        glowColor = palette.accentGlow
+        onAccentColor = palette.onAccent
+        dangerColor = palette.danger
+
+        spinnerPaint.color = onAccentColor
+        micDrawable?.let { DrawableCompat.setTint(it, onAccentColor) }
+        stopDrawable?.let { DrawableCompat.setTint(it, onAccentColor) }
+        invalidate()
+    }
+
     fun setListening(isListening: Boolean) {
         if (listening == isListening) return
         listening = isListening
-        if (!isListening) targetLevel = 0f
+        if (!isListening) {
+            targetLevel = 0f
+            cancelProgress = 0f
+        }
         lastFrameNs = System.nanoTime()
         postInvalidateOnAnimation()
     }
@@ -80,6 +102,21 @@ class MicPulseButtonView @JvmOverloads constructor(
 
     fun setAudioLevel(level: Float) {
         targetLevel = level.coerceIn(0f, 1f)
+    }
+
+    fun setCancelProgress(progress: Float) {
+        val clamped = progress.coerceIn(0f, 1f)
+        if (cancelProgress != clamped) {
+            cancelProgress = clamped
+            invalidate()
+        }
+    }
+
+    fun setPressedVisual(pressed: Boolean) {
+        if (pressedState != pressed) {
+            pressedState = pressed
+            invalidate()
+        }
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -107,28 +144,44 @@ class MicPulseButtonView @JvmOverloads constructor(
         smoothLevel += (targetLevel - smoothLevel) * (dt * 14f).coerceAtMost(1f)
         phase += dt * (2.6f + smoothLevel * 4.2f)
 
-        val cx = width * 0.5f
+        val cx = width * 0.5f - (cancelProgress * 12f * density)
         val cy = height * 0.5f
-        val maxR = min(cx, cy)
+        val maxR = min(width * 0.5f, cy)
         val baseRadius = (33f * density).coerceAtMost(maxR * 0.66f)
         val scale = if (pressedState) 0.93f else 1f
         val btnRadius = baseRadius * scale
 
-        // Organic Telegram-like breathing waves around mic when recording
+        val activeAccent = if (cancelProgress > 0.01f) {
+            ColorUtils.blendARGB(accentColor, dangerColor, cancelProgress)
+        } else {
+            accentColor
+        }
+        val activePressed = if (cancelProgress > 0.01f) {
+            ColorUtils.blendARGB(accentPressedColor, dangerColor, cancelProgress)
+        } else {
+            accentPressedColor
+        }
+        val activeGlow = if (cancelProgress > 0.01f) {
+            ColorUtils.blendARGB(glowColor, dangerColor, cancelProgress)
+        } else {
+            glowColor
+        }
+
         if (expandFactor > 0.01f) {
             val maxWaveGain = (maxR - baseRadius).coerceAtLeast(10f * density)
             val outerR = baseRadius + (4f * density + maxWaveGain * (0.28f + smoothLevel * 0.70f)) * expandFactor
             val innerR = baseRadius + (2f * density + maxWaveGain * (0.16f + smoothLevel * 0.45f)) * expandFactor
 
+            blobPaintOuter.color = activeGlow
             blobPaintOuter.alpha = ((42 + smoothLevel * 48) * expandFactor).toInt().coerceIn(0, 255)
             drawOrganicBlob(canvas, cx, cy, outerR, (2.2f + smoothLevel * 3.8f) * density, phase, blobPaintOuter)
 
+            blobPaintInner.color = activeAccent
             blobPaintInner.alpha = ((65 + smoothLevel * 60) * expandFactor).toInt().coerceIn(0, 255)
             drawOrganicBlob(canvas, cx, cy, innerR, (1.6f + smoothLevel * 2.6f) * density, -phase * 1.25f + 1.1f, blobPaintInner)
         }
 
-        // Main circular button
-        circlePaint.color = if (pressedState) accentPressedColor else accentColor
+        circlePaint.color = if (pressedState) activePressed else activeAccent
         canvas.drawCircle(cx, cy, btnRadius, circlePaint)
 
         if (loading) {

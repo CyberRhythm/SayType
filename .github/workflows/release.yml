@@ -1,4 +1,4 @@
-name: Build & Release APKs
+name: Build & Release SayType v3 (Android + Desktop)
 
 on:
   push:
@@ -7,20 +7,39 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: 'Version label (e.g. v1.0.0)'
+        description: 'Version tag (e.g. v3.0.0)'
         required: false
-        default: 'v1.0.0'
+        default: 'v3.0.0'
+      publish_release:
+        description: 'Publish to GitHub Releases?'
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout SayType
         uses: actions/checkout@v4
+
+      - name: Verify Release Keystore Secret (protects v2 -> v3 updates)
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${SIGNING_KEYSTORE_BASE64}" ]; then
+            if [[ "${GITHUB_REF}" == refs/tags/v* ]] || [[ "${{ github.event.inputs.publish_release }}" == "true" ]]; then
+              echo "::error::SIGNING_KEYSTORE_BASE64 secret is missing! Refusing to publish debug-signed APKs that would break v2 -> v3 updates."
+              exit 1
+            else
+              echo "::warning::Test build without release keystore (debug signature)."
+            fi
+          else
+            echo "Release keystore secret verified — existing v2 users will update seamlessly."
+          fi
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -33,16 +52,20 @@ jobs:
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Setup Rust with Android targets
+      - name: Setup Rust with all Android targets
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
-      - name: Clone & Build tinyasr + JNI for all ABIs
+      - name: Sparse Clone & Build tinyasr v10 + JNI for all ABIs
         run: |
           set -euo pipefail
           export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS="-C target-feature=+neon"
-          git clone --depth 1 https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
+          git -C /tmp/tinyasr sparse-checkout init --no-cone
+          git -C /tmp/tinyasr sparse-checkout set "/Cargo.toml" "/README.md" "/LICENSE" "/src/" "/include/"
+          git -C /tmp/tinyasr checkout
+
           NDK_BIN="${ANDROID_HOME}/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin"
 
           build_abi() {
@@ -71,7 +94,7 @@ jobs:
           build_abi "armv7-linux-androideabi" "armeabi-v7a" "armv7a-linux-androideabi24-clang" "CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER"
           build_abi "x86_64-linux-android"    "x86_64"      "x86_64-linux-android24-clang"     "CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER"
 
-      - name: Setup Release Keystore (if secrets configured)
+      - name: Setup Release Keystore
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
@@ -93,27 +116,122 @@ jobs:
         run: |
           gradle assembleRelease -PsplitAbis=true --no-daemon
 
-      - name: Prepare Release Artifacts
+      - name: Prepare Android Artifacts
         run: |
-          mkdir -p dist
-          for abi in arm64-v8a armeabi-v7a x86_64 universal; do
+          mkdir -p dist-android
+          for abi in universal arm64-v8a armeabi-v7a x86_64; do
             SRC="app/build/outputs/apk/release/app-${abi}-release.apk"
             if [ -f "$SRC" ]; then
-              cp "$SRC" "dist/SayType-${abi}.apk"
+              cp "$SRC" "dist-android/SayType-${abi}.apk"
+            else
+              echo "::error::Expected APK missing: $SRC"
+              exit 1
             fi
           done
-          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
-          ls -lh dist
+          ls -lh dist-android
 
-      - name: Upload Build Artifacts
+      - name: Upload Android Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SayType-APKs
-          path: dist/*
+          name: SayType-Android
+          path: dist-android/*
+
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            artifact_name: SayType-Windows
+            tauri_args: ""
+          - platform: macos-latest
+            artifact_name: SayType-macOS
+            tauri_args: "--target universal-apple-darwin"
+          - platform: ubuntu-22.04
+            artifact_name: SayType-Linux
+            tauri_args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout SayType
+        uses: actions/checkout@v4
+
+      - name: Install Linux Tauri dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libasound2-dev \
+            pkg-config
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Add Universal macOS Rust targets (Apple Silicon + Intel)
+        if: matrix.platform == 'macos-latest'
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Sparse Clone tinyasr source into desktop/vendor
+        shell: bash
+        run: |
+          mkdir -p desktop/vendor
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git desktop/vendor/tinyasr
+          git -C desktop/vendor/tinyasr sparse-checkout init --no-cone
+          git -C desktop/vendor/tinyasr sparse-checkout set "/Cargo.toml" "/README.md" "/LICENSE" "/src/" "/include/"
+          git -C desktop/vendor/tinyasr checkout
+
+      - name: Install Desktop JS deps & Build Tauri v2
+        working-directory: desktop
+        env:
+          NO_STRIP: "true"
+        run: |
+          npm install
+          npm run tauri -- build ${{ matrix.tauri_args }}
+
+      - name: Collect Desktop Installers
+        shell: bash
+        run: |
+          mkdir -p dist-desktop
+          find desktop/src-tauri/target -path "*/release/bundle/*" -type f \( -name "*.exe" -o -name "*.msi" -o -name "*.dmg" -o -name "*.AppImage" -o -name "*.deb" \) -exec cp {} dist-desktop/ \;
+          ls -lh dist-desktop
+
+      - name: Upload Desktop Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist-desktop/*
+
+  publish:
+    needs: [build-android, build-desktop]
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == true)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd all-artifacts
+          sha256sum * > SHA256SUMS.txt
+          ls -lh
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || github.event.inputs.version_tag }}
-          files: dist/*
+          generate_release_notes: true
+          files: all-artifacts/*

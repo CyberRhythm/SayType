@@ -11,3 +11,6 @@ keystore.properties
 *.iml
 .DS_Store
 Thumbs.db
+desktop/node_modules/
+desktop/vendor/
+desktop/src-tauri/target/

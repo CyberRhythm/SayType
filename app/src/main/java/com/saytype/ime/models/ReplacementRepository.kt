@@ -41,6 +41,18 @@ class ReplacementRepository(context: Context) {
         saveRules(updated)
     }
 
+    fun buildContextBiasText(): String {
+        val rules = getRules()
+        if (rules.isEmpty()) return ""
+        val sb = StringBuilder()
+        for (r in rules) {
+            if (sb.length + r.to.length + 2 > 1400) break
+            if (sb.isNotEmpty()) sb.append(", ")
+            sb.append(r.to)
+        }
+        return sb.toString()
+    }
+
     private fun saveRules(rules: List<ReplacementRule>) {
         val arr = JSONArray()
         for (r in rules) {

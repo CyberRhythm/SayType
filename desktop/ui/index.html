@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SayType</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="original">
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="tb-left" data-tauri-drag-region>
+      <img src="icon.png" class="tb-logo" alt="SayType" onerror="this.style.display='none'" />
+      <span class="tb-brand">SayType</span>
+      <span class="tb-ver">v3.0.0</span>
+      <span class="tb-badge" id="tbLocalBadge">100% Local · Zero Telemetry</span>
+    </div>
+    <div class="tb-center" id="tbStatus" data-tauri-drag-region>Ready</div>
+    <div class="tb-right">
+      <button class="tb-orb-btn" id="btnTopOrb" title="Toggle Floating Orb">● Orb</button>
+      <button class="tb-btn" id="btnMin" title="Minimize">—</button>
+      <button class="tb-btn" id="btnMax" title="Maximize">□</button>
+      <button class="tb-btn close" id="btnClose" title="Close">✕</button>
+    </div>
+  </header>
+
+  <main class="app-body" id="appRoot"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

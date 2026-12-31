@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.saytype.ime.R
+import com.saytype.ime.ui.ThemePalette
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -20,6 +21,7 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     private var active = false
+    private var cancelMode = false
     private var targetLevel = 0f
     private var smoothLevel = 0f
     private var activeAlpha = 0f
@@ -27,11 +29,12 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
     private var lastFrameNs = 0L
 
     private val density = resources.displayMetrics.density
-    private val cornerRadius = 14f * density
+    private var cornerRadius = 14f * density
     private val rect = RectF()
 
-    private val accentColor = ContextCompat.getColor(context, R.color.vk_accent)
-    private val glowColor = ContextCompat.getColor(context, R.color.vk_accent_glow)
+    private var accentColor = ContextCompat.getColor(context, R.color.vk_accent)
+    private var glowColor = ContextCompat.getColor(context, R.color.vk_accent_glow)
+    private var dangerColor = ContextCompat.getColor(context, R.color.vk_danger)
 
     private val outerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -41,12 +44,30 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
         style = Paint.Style.STROKE
     }
 
+    fun applyTheme(palette: ThemePalette) {
+        accentColor = palette.accent
+        glowColor = palette.accentGlow
+        dangerColor = palette.danger
+        cornerRadius = palette.cardRadiusDp * density
+        invalidate()
+    }
+
     fun setListening(isListening: Boolean) {
         if (active == isListening) return
         active = isListening
-        if (!isListening) targetLevel = 0f
+        if (!isListening) {
+            targetLevel = 0f
+            cancelMode = false
+        }
         lastFrameNs = System.nanoTime()
         postInvalidateOnAnimation()
+    }
+
+    fun setCancelMode(canceling: Boolean) {
+        if (cancelMode != canceling) {
+            cancelMode = canceling
+            invalidate()
+        }
     }
 
     fun setAudioLevel(level: Float) {
@@ -73,6 +94,9 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
+        val c1 = if (cancelMode) dangerColor else accentColor
+        val c2 = if (cancelMode) dangerColor else glowColor
+
         val shiftX = w * 0.35f * sin(phase)
         val shiftY = h * 0.4f * cos(phase * 0.7f)
         val shader = LinearGradient(
@@ -80,12 +104,11 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
             shiftY,
             w + shiftX,
             h - shiftY,
-            intArrayOf(accentColor, glowColor, accentColor),
+            intArrayOf(c1, c2, c1),
             floatArrayOf(0f, 0.5f, 1f),
             Shader.TileMode.MIRROR
         )
 
-        // Soft outer halo stroke
         val outerWidth = (5.5f + smoothLevel * 5f) * density
         outerPaint.shader = shader
         outerPaint.strokeWidth = outerWidth
@@ -94,7 +117,6 @@ class VoiceEdgeGlowView @JvmOverloads constructor(
         rect.set(outerInset, outerInset, w - outerInset, h - outerInset)
         canvas.drawRoundRect(rect, cornerRadius, cornerRadius, outerPaint)
 
-        // Crisp inner breathing edge
         val innerWidth = (1.6f + smoothLevel * 1.4f) * density
         innerPaint.shader = shader
         innerPaint.strokeWidth = innerWidth
