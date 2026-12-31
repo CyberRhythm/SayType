@@ -40,7 +40,7 @@ Download a compact offline speech model once (38+ languages, including dedicated
 > [!IMPORTANT]
 > ## SayType's Killer Features: Real Punctuation ( `?` `!` `,` `.` ) + Desktop Floating Orb
 >
-> - **Smart Auto-Punctuation & 3-Brain Core:** Powered by `tinyasr` v10 alongside **Silero VAD**, **TinyLID** (auto language detection), and **TinyPar** (smart punctuation & paragraphing) to place periods, commas, question marks (`?`/`؟`), and exclamation marks (`!`) naturally.
+> - **Smart Auto-Punctuation & 3-Brain Core:** Powered by [`tinyasr`](https://github.com/dkaraush/tinyasr) v10 alongside [**Silero VAD**](https://github.com/snakers4/silero-vad), **TinyLID** (auto language detection), and **TinyPar** (smart punctuation & paragraphing) to place periods, commas, question marks (`?`/`؟`), and exclamation marks (`!`) naturally.
 > - **Dedicated One-Tap Punctuation Bar (Android):** All four essential punctuation keys (`,`/`،`, `?`/`؟`, `.`, `!`) sit right on the voice pad and adapt automatically to your active language (RTL/LTR).
 > - **Non-Focus-Stealing Floating Orb (Desktop):** A sleek, transparent always-on-top orb on Windows, macOS, and Linux that types directly into whichever window you're using — right alongside your physical keyboard.
 
@@ -64,7 +64,7 @@ Download a compact offline speech model once (38+ languages, including dedicated
 
 ### Key Highlights
 
-- 🖥️ **Native Desktop Edition (Windows, macOS Universal & Linux):** Built with **Rust + Tauri v2** for ultra-fast local inference (`opt-level = 3`), featuring both a **Built-In Live Dictation Workspace** and a transparent **Floating Orb** that types into any active app without stealing focus.
+- 🖥️ **Native Desktop Edition (Windows, macOS Universal & Linux):** Built with **Rust + [Tauri v2](https://v2.tauri.app/)** for ultra-fast local inference (`opt-level = 3`), featuring both a **Built-In Live Dictation Workspace** and a transparent **Floating Orb** that types into any active app without stealing focus.
 - 🧠 **Upgraded `tinyasr` v10 Engine & Live Model Sync:** Access **38+ offline speech models** (including dedicated Persian `fa`, bilingual `en-fa`, Arabic, Turkish, Russian, English, German, French, Spanish, and more) with automatic 3-Brain Core management (`Silero VAD`, `TinyLID`, `TinyPar`) and 1-click upstream model updates.
 - 🎨 **4 Live UI Architectures & 3-Step Onboarding Wizard:** Switch the entire app and keyboard design live between **Original**, **Bento Dock**, **Cockpit**, and **Atelier** with interactive mini-previews, customizable keyboard height presets, and 8 localized UI languages with full RTL support.
 - 🎙️ **Ergonomic Android Voice & Text Keyboard:** Supports **Hold-to-Talk** recording, optional **Default Text Mode** (so ambient audio never interrupts you), Telegram-style **Swipe-Left to Cancel**, one-tap **`Select All`**, full Persian (32 letters + dedicated **ZWNJ**) & English QWERTY layers, emoji picker, 15-item clipboard history, and spacebar cursor control.
@@ -88,6 +88,14 @@ Download a compact offline speech model once (38+ languages, including dedicated
 3. Dictate directly inside the app or toggle the **Floating Orb** to voice-type into any desktop application.
 
 *Every release includes `SHA256SUMS.txt` for cryptographic verification.*
+
+---
+
+### Powered By (Open-Source Core)
+
+- **[`tinyasr`](https://github.com/dkaraush/tinyasr)** — Fast Rust neural ASR engine (Zipformer2), offline speech models, `TinyLID`, and `TinyPar`.
+- **[`Silero VAD`](https://github.com/snakers4/silero-vad)** — Lightweight on-device voice activity detection.
+- **[`Tauri v2`](https://v2.tauri.app/)** — Native cross-platform desktop framework.
 
 ---
 
