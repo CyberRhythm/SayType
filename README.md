@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/icon.png" width="120" alt="SayType Logo" />
   <h1>SayType</h1>
-  <p><strong>A fast, 100% offline, private voice &amp; text keyboard for Android — with smart punctuation (? ! , .)</strong></p>
+  <p><strong>100% offline, ultra-fast neural voice typing for Android, Windows, macOS &amp; Linux — with Floating Orb &amp; smart punctuation (? ! , .)</strong></p>
 
   <p>
     <a href="README.md"><img src="https://img.shields.io/badge/English-Default-2481CC?style=for-the-badge" alt="English" /></a>
@@ -20,9 +20,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/CyberRhythm/SayType/releases/latest">
-      <img src="https://img.shields.io/badge/Download%20Latest%20APK-Releases-2e7d32?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Latest APK" />
-    </a>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android APK" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/badge/Windows-Setup-0078D4?style=for-the-badge" alt="Windows" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/badge/macOS-Universal-E11D48?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS" /></a>
+    <a href="https://github.com/CyberRhythm/SayType/releases/latest"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20Deb-EA580C?style=for-the-badge&amp;logo=linux&amp;logoColor=white" alt="Linux" /></a>
   </p>
 </div>
 
@@ -30,57 +31,63 @@
 
 ### Why SayType?
 
-Most voice keyboards require constant internet access, stream your voice to remote cloud servers, and still dump an unpunctuated wall of text when dictating in languages like Persian. **SayType** runs completely on your phone — combining a fast offline voice pad with a clean, everyday Persian & English text keyboard.
+Most voice typing tools require constant internet access, stream your audio to remote cloud servers, and still dump an unpunctuated wall of text in languages like Persian. **SayType** runs **100% locally on your device** — now available both as a full **Android Voice & Text Keyboard** and as a native **Desktop App (Windows, macOS Apple Silicon & Intel, Linux)**.
 
-Download a compact ~29 MB model once (Persian + English together in a single pack) and dictate or type live into any app — completely offline, even in airplane mode.
+Download a compact offline speech model once (38+ languages, including dedicated Persian `fa` and bilingual Persian-English `en-fa`) and dictate live into Telegram, browsers, VS Code, Word, WhatsApp, or any app — completely offline, even in airplane mode.
 
 ---
 
 > [!IMPORTANT]
-> ## SayType's Killer Feature: Real Punctuation ( `?` `!` `,` `.` ) — Automatic & One-Tap!
+> ## SayType's Killer Features: Real Punctuation ( `?` `!` `,` `.` ) + Desktop Floating Orb
 >
-> One of the biggest frustrations with mainstream voice keyboards (especially in Persian and bilingual dictation) is getting raw text with **zero question marks, exclamation marks, commas, or periods**.
->
-> **SayType solves this on two levels:**
-> - **Smart Auto-Punctuation:** Neural speech models recognize natural pauses and intonation to place periods, commas, question marks (`?`/`؟`), and exclamation marks (`!`) automatically.
-> - **Dedicated One-Tap Punctuation Bar:** All four essential punctuation keys (`,`/`،`, `?`/`؟`, `.`, `!`) sit right on the voice pad and automatically adapt to your active language (RTL/LTR) — no switching keyboards just to add a `?` or `!`.
+> - **Smart Auto-Punctuation & 3-Brain Core:** Powered by `tinyasr` v10 alongside **Silero VAD**, **TinyLID** (auto language detection), and **TinyPar** (smart punctuation & paragraphing) to place periods, commas, question marks (`?`/`؟`), and exclamation marks (`!`) naturally.
+> - **Dedicated One-Tap Punctuation Bar (Android):** All four essential punctuation keys (`,`/`،`, `?`/`؟`, `.`, `!`) sit right on the voice pad and adapt automatically to your active language (RTL/LTR).
+> - **Non-Focus-Stealing Floating Orb (Desktop):** A sleek, transparent always-on-top orb on Windows, macOS, and Linux that types directly into whichever window you're using — right alongside your physical keyboard.
 
 ---
 
 ## How SayType Compares
 
-| Feature | **SayType** | Gboard | Samsung Keyboard | Cloud Voice Keyboards |
+| Feature | **SayType** | Gboard | Samsung Keyboard | Cloud Voice Tools |
 | :--- | :---: | :---: | :---: | :---: |
-| **100% Offline Voice Typing (incl. Persian)** | ✅ Full (~29 MB pack) | ⚠️ Limited offline accuracy | ❌ Mostly online | ❌ Cloud-only |
+| **100% Offline Voice Typing (38+ Languages incl. Persian)** | ✅ Full (`tinyasr` v10) | ⚠️ Limited offline accuracy | ❌ Mostly online | ❌ Cloud-only |
+| **Cross-Platform (Android + Windows / macOS / Linux)** | ✅ **Mobile + Desktop + Orb** | ❌ Mobile only | ❌ Samsung only | ⚠️ Mostly web/cloud |
 | **Smart Punctuation (`?` `!` `,` `.`) + Direct Keys** | ✅ **Auto + Dedicated Keys** | ❌ Weak in Persian | ❌ Missing in Persian | ⚠️ Server-dependent |
-| **True Privacy (Zero Audio Uploads)** | ✅ **On-device + Open Source** | ❌ Cloud processing | ❌ Cloud processing | ❌ Third-party servers |
-| **Built-In Text Keyboard + Emoji + Clipboard** | ✅ Full FA/EN + ZWNJ | ✅ Yes | ✅ Yes | ❌ Usually voice-only |
-| **Personal Dictionary Auto-Replace (Voice + Text)** | ✅ All languages | ⚠️ Text only | ⚠️ Text only | ❌ Rare |
+| **True Privacy (Zero Audio Uploads, Zero Telemetry)** | ✅ **100% Local + Open Source** | ❌ Cloud processing | ❌ Cloud processing | ❌ Third-party servers |
+| **4 Live UI Themes & Custom Keyboard Height** | ✅ **Original / Bento / Cockpit / Atelier** | ⚠️ Basic color themes | ⚠️ Basic themes | ❌ None |
+| **Hold-to-Talk, Swipe-Left Cancel & `Select All`** | ✅ Built-in | ❌ No | ❌ No | ❌ Rare |
+| **Personal Dictionary + Context Biasing** | ✅ Voice + Text + System | ⚠️ Text only | ⚠️ Text only | ❌ Rare |
 | **System `RecognitionService` for HeliBoard/Apps** | ✅ Built-in | ❌ Locked | ❌ Locked | ⚠️ Online only |
-| **Bilingual Auto-Switch (e.g. FA + EN)** | ✅ Single unified model | ⚠️ Manual switching | ⚠️ Manual switching | ⚠️ Limited |
-| **App Footprint** | ✅ Tiny (~5 MB) | ⚠️ Heavy (>150 MB) | ⚠️ Heavy | ⚠️ Medium–Heavy |
 | **Open Source, Free & Ad-Free** | ✅ GPL-3.0 | ❌ Proprietary | ❌ Proprietary | ❌ Paid / Ads |
 
 ---
 
 ### Key Highlights
 
-- **Fast On-Device Rust Engine:** Powered by open-source [`tinyasr`](https://github.com/dkaraush/tinyasr) (Zipformer2) and `Silero VAD` — low latency, zero accounts, zero tracking, zero audio uploads.
-- **Built-In Persian & English Text Keyboard:** Switch between Voice and Text with one tap. Includes all 32 Persian letters, a dedicated **ZWNJ (half-space)** key, long-press variants (`آ`, `ئ`, `ؤ`, `ة`), English QWERTY with Shift/CapsLock, numbers & symbols layers, and smart auto-switching for phone, number, email, and password fields.
-- **Emoji Panel, Clipboard History & Spacebar Cursor:** Lightweight categorized emoji picker, 15-item clipboard history with a one-tap quick-paste chip in the toolbar, and smooth cursor control by swiping across the spacebar.
-- **Personal Dictionary & Auto-Replace:** Define custom word or phrase fixes across any language — applied automatically during voice dictation, text typing, and system speech recognition.
-- **System `RecognitionService` & Quick Return to Previous Keyboard:** Use SayType as the offline Android voice engine in open-source keyboards like **HeliBoard** and **FlorisBoard**, or return to **Gboard** with one tap (or automatically after sending).
-- **15+ Voice Languages & 8 UI Languages:** Beyond the unified **Persian + English (`en-fa`)** model with inline `Auto` language switching, download Arabic, Turkish, Russian, Ukrainian, Spanish, Italian, Portuguese, French, German, Chinese, Hindi, and Urdu packs directly inside the app. Light & Dark themes with full RTL support.
-- **Quick Test Sandbox & Update Checker:** Test voice and text directly inside the app and check for new GitHub releases anytime.
+- 🖥️ **Native Desktop Edition (Windows, macOS Universal & Linux):** Built with **Rust + Tauri v2** for ultra-fast local inference (`opt-level = 3`), featuring both a **Built-In Live Dictation Workspace** and a transparent **Floating Orb** that types into any active app without stealing focus.
+- 🧠 **Upgraded `tinyasr` v10 Engine & Live Model Sync:** Access **38+ offline speech models** (including dedicated Persian `fa`, bilingual `en-fa`, Arabic, Turkish, Russian, English, German, French, Spanish, and more) with automatic 3-Brain Core management (`Silero VAD`, `TinyLID`, `TinyPar`) and 1-click upstream model updates.
+- 🎨 **4 Live UI Architectures & 3-Step Onboarding Wizard:** Switch the entire app and keyboard design live between **Original**, **Bento Dock**, **Cockpit**, and **Atelier** with interactive mini-previews, customizable keyboard height presets, and 8 localized UI languages with full RTL support.
+- 🎙️ **Ergonomic Android Voice & Text Keyboard:** Supports **Hold-to-Talk** recording, optional **Default Text Mode** (so ambient audio never interrupts you), Telegram-style **Swipe-Left to Cancel**, one-tap **`Select All`**, full Persian (32 letters + dedicated **ZWNJ**) & English QWERTY layers, emoji picker, 15-item clipboard history, and spacebar cursor control.
+- 📚 **Personal Dictionary & Context Biasing:** Add custom words, names, and replacement rules to boost speech accuracy and auto-fix phrases across voice typing, text typing, and Android's system `RecognitionService` (compatible with **HeliBoard** and **FlorisBoard**).
 
 ---
 
 ### Quick Setup
 
-1. Grab the right APK for your device (`arm64-v8a` for most modern phones) from the **[Releases page](https://github.com/CyberRhythm/SayType/releases/latest)** — VirusTotal links and `SHA256SUMS.txt` are included with every release.
-2. Open **SayType** and follow the 3-step **Quick Setup** (microphone permission, enable keyboard, select keyboard).
-3. Download your preferred voice model once (e.g., **Persian & English**).
-4. Try voice and text immediately in the **Quick Test** box inside the app — completely offline.
+#### Android
+1. Download the APK matching your phone (`arm64-v8a` for most modern phones, or `universal` for all devices) from the **[Releases page](https://github.com/CyberRhythm/SayType/releases/latest)** — existing users can update directly over previous releases without uninstalling or losing models.
+2. Open **SayType** and follow the **3-step onboarding wizard** (choose language, pick your UI theme, and let the 3 required neural cores finish syncing).
+3. Grant microphone permission, enable & select SayType as your keyboard, download your preferred model (e.g., **Persian** or **Persian & English**), and test offline right on the Home screen.
+
+#### Desktop (Windows, macOS & Linux)
+1. Grab the installer for your OS from the **[Releases page](https://github.com/CyberRhythm/SayType/releases/latest)**:
+   - **Windows:** `.exe` Setup or `.msi` Installer
+   - **macOS (Apple Silicon & Intel):** Universal `.dmg`
+   - **Linux:** `.AppImage` or `.deb` package
+2. Launch **SayType**, pick your language & theme, and download your offline voice model once.
+3. Dictate directly inside the app or toggle the **Floating Orb** to voice-type into any desktop application.
+
+*Every release includes `SHA256SUMS.txt` for cryptographic verification.*
 
 ---
 
